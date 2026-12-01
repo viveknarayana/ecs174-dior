@@ -9,17 +9,19 @@ ECS 174 Final Project: Satellite Object Detection with Faster R-CNN
 - `../scripts/count_classes.py`: standalone per-class object-count and chart script.
 - `DIOR_Data_Prep.ipynb`: Dataset verification, loader testing, and visualizations.
 - `Main/`: Official train (5,862), validation (5,863), and test (11,738) splits.
-- `class_distribution.png`: Distribution of 192,518 annotated objects across 20 classes.
+- `../previews/class_distribution.png`: Distribution of 192,518 annotated objects across 20 classes.
 - `../previews/ground_truth/`: 20 images with bounding boxes drawn from XML annotations.
 
 ## Setup
 1. Download and extract the DIOR dataset.
-2. Place `dataset.py` and `Main/` inside the extracted DIOR folder.
-3. Install PyTorch, torchvision, and Pillow.
+2. Keep the repository files in place and pass the extracted DIOR folder as the dataset root.
+3. Install PyTorch, torchvision, and Pillow. See the root README for complete setup.
 
 ## Usage
 
 ```python
+import sys
+sys.path.insert(0, "DIOR_Data")  # Run from the repository root.
 from dataset import DIORDataset, collate_fn
 from torch.utils.data import DataLoader
 
@@ -39,20 +41,11 @@ The notebook's recount reports **192,518 objects across all XML annotations**; u
 `dataset.py` expects the below structure when running:
 
 DIOR/
-├── dataset.py
-├── Main/
+├── ImageSets/Main/
 ├── JPEGImages-trainval/
 ├── JPEGImages-test/
 └── Annotations/
     └── Horizontal Bounding Boxes/
 
-> You must place your files alongside their extracted DIOR images and annotations, or adjust the paths accordingly
-
 **Note:** The full DIOR dataset is not included in this ZIP. 
-
-**Note** dataset.py must exist in Colab's Python import path. If you keep it in /content/DIOR/, add below before import.
-```python
-import sys
-sys.path.append("/content/DIOR")
-```
 

@@ -12,7 +12,7 @@ Run the small end-to-end development job first:
 python3 train.py --data-root /path/to/DIOR --backbone resnet50 --tiny-test --tiny-train-images 2 --tiny-validation-images 1 --epochs 1
 ```
 
-The Colab notebook smoke test uses this command with a temporary output directory. Training runs save `loss_curves.png` in the same run directory as their checkpoints and CSV log. The plot shows training and validation loss by epoch.
+The Colab notebook smoke test uses a temporary output directory. Training runs save `loss_curves.png` in the same run directory as their checkpoints and CSV log. The plot shows training loss and, when validation is enabled, validation loss by epoch.
 
 `train.py` uses Matplotlib to write the loss plot. Install it with `python3 -m pip install matplotlib` when training outside Colab.
 

@@ -25,18 +25,17 @@ sys.path.insert(0, "DIOR_Data")  # Run from the repository root.
 from dataset import DIORDataset, collate_fn
 from torch.utils.data import DataLoader
 
-dataset = DIORDataset("/content/DIOR", split="train")
+dataset = DIORDataset("/path/to/DIOR", split="train")
 loader = DataLoader(dataset, batch_size=2, collate_fn=collate_fn)
 ```
 
 Run the checks from the repository root (install matplotlib for the plots):
 
 ```bash
-python scripts/check_boxes.py --root /path/to/DIOR --count 20
-python scripts/count_classes.py --root /path/to/DIOR --split train
+python3 scripts/check_boxes.py --root /path/to/DIOR --count 20
+python3 scripts/count_classes.py --root /path/to/DIOR --split train
 ```
 
-The notebook's recount reports **192,518 objects across all XML annotations**; use this local data count in the report, and describe it as the count from this dataset copy.
 ## Important Reminder
 `dataset.py` expects the below structure when running:
 

@@ -2,7 +2,7 @@
 
 This project fine-tunes torchvision Faster R-CNN on DIOR using a ResNet-50 or MobileNetV3 backbone. A separate MobileNet notebook adds dropout to the box head.
 
-Choose either **Google Colab with the notebooks** or **a local terminal with `train.py`**. The notebooks use Colab-specific paths and Google Drive mounting, so they require changes to run in local Jupyter.
+If you have a local GPU, run `train.py` from a terminal. Otherwise, use the Google Colab notebooks with a GPU runtime. Local CPU training is possible but substantially slower. The notebooks use Colab-specific paths and Google Drive mounting, so they require changes to run in local Jupyter.
 
 ## Data
 
@@ -16,7 +16,7 @@ DIOR/
 └── JPEGImages-test/
 ```
 
-The notebooks include a Google Drive dataset download cell. If that link is unavailable or rate-limited, obtain DIOR separately and extract it into `/content/DIOR`, or change the dataset path to your copy.
+The notebooks include a Google Drive dataset download cell. If that link is unavailable or rate-limited, obtain DIOR separately, put your copy in Google Drive or Colab storage, and extract it into `/content/DIOR`, or change the dataset path to your copy. The notebooks use your mounted Google Drive to save training checkpoints and logs.
 
 ## Option 1: Run in Google Colab
 
